@@ -11,3 +11,10 @@ completed SRS feedback review
 completed definition of system architecture with rough draft of diagram
 
 in progress: ruby fundamentals, object oriented programming, rail fundamentals
+
+10-12-2026
+
+questions: 
+what does db schema detail look like? table, attributes, keys, constraints, data types, etc.
+is a change log necessary for the changes to how users are being managed? seed data vs integration/SSO
+
