@@ -119,4 +119,75 @@ class AppointmentsControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to new_session_url
   end
+    test "student can view their own appointments" do
+    Appointment.create!(
+      user: @student,
+      availability: @availability,
+      status: "confirmed"
+    )
+
+    sign_in_as(@student)
+    get appointments_url
+
+    assert_response :success
+    assert_select "td", text: "Booking Test Tutor"
+    assert_select "td", text: "Confirmed"
+  end
+
+  test "student cannot view another student's appointments" do
+    Appointment.create!(
+      user: @second_student,
+      availability: @availability,
+      status: "confirmed"
+    )
+
+    sign_in_as(@student)
+    get appointments_url
+
+    assert_response :success
+    assert_select "p", text: "No appointments found."
+    assert_select "td", text: "Booking Test Tutor", count: 0
+  end
+
+  test "tutor can view appointments booked with them" do
+    Appointment.create!(
+      user: @student,
+      availability: @availability,
+      status: "confirmed"
+    )
+
+    sign_in_as(@tutor_user)
+    get appointments_url
+
+    assert_response :success
+    assert_select "td", text: @student.email_address
+    assert_select "td", text: "Booking Test Tutor"
+  end
+
+  test "administrator can view all appointments" do
+    admin = User.create!(
+      email_address: "viewadmin@example.com",
+      password: "password123",
+      role: :administrator
+    )
+
+    Appointment.create!(
+      user: @student,
+      availability: @availability,
+      status: "confirmed"
+    )
+
+    sign_in_as(admin)
+    get appointments_url
+
+    assert_response :success
+    assert_select "td", text: @student.email_address
+    assert_select "td", text: "Booking Test Tutor"
+  end
+
+  test "unauthenticated users cannot view appointments" do
+    get appointments_url
+
+    assert_redirected_to new_session_url
+  end
 end

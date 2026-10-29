@@ -1,0 +1,57 @@
+<h1>My Appointments</h1>
+
+<% if @appointments.any? %>
+  <table>
+    <thead>
+      <tr>
+        <% unless Current.user.student? %>
+          <th>Student</th>
+        <% end %>
+
+        <th>Tutor</th>
+        <th>Date</th>
+        <th>Start Time</th>
+        <th>End Time</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @appointments.each do |appointment| %>
+        <tr>
+          <% unless Current.user.student? %>
+            <td><%= appointment.user.email_address %></td>
+          <% end %>
+
+          <td><%= appointment.availability.tutor_profile.name %></td>
+
+          <td>
+            <%= appointment.availability.start_time.strftime("%B %d, %Y") %>
+          </td>
+
+          <td>
+            <%= appointment.availability.start_time.strftime("%I:%M %p") %>
+          </td>
+
+          <td>
+            <%= appointment.availability.end_time.strftime("%I:%M %p") %>
+          </td>
+
+          <td><%= appointment.status.capitalize %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No appointments found.</p>
+<% end %>
+
+<hr>
+
+<div>
+  <%= link_to "Back to Dashboard", dashboard_path %>
+
+  <br><br>
+
+  <%= button_to "Logout", session_path, method: :delete %>
+</div>

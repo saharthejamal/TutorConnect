@@ -1,5 +1,21 @@
 class AppointmentsController < ApplicationController
-  before_action :require_student
+  before_action :require_student, only: [:create]
+
+  def index
+  @appointments = Appointment
+                    .includes(:user, availability: { tutor_profile: :user })
+                    .order(created_at: :desc)
+
+  if Current.user.student?
+    @appointments = @appointments.where(user: Current.user)
+  elsif Current.user.tutor?
+    @appointments = @appointments.where(
+      availabilities: {
+        tutor_profile_id: Current.user.tutor_profile.id
+      }
+    ).joins(:availability)
+  end
+end
 
   def create
     availability = Availability.find(params[:availability_id])
