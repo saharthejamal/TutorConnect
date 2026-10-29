@@ -1,5 +1,5 @@
 class AppointmentsController < ApplicationController
-  before_action :require_student, only: [:create]
+  before_action :require_student, only: [:create, :cancel]
 
   def index
   @appointments = Appointment
@@ -42,6 +42,23 @@ end
     redirect_to tutor_path(availability.tutor_profile),
                 alert: "This time slot has already been booked."
   end
+
+    def cancel
+  appointment = Current.user.appointments.find(params[:id])
+
+  if appointment.cancelled?
+    redirect_to appointments_path,
+                alert: "This appointment is already cancelled."
+  elsif appointment.availability.start_time <= Time.current
+    redirect_to appointments_path,
+                alert: "Past appointments cannot be cancelled."
+  else
+    appointment.update!(status: "cancelled")
+
+    redirect_to appointments_path,
+                notice: "Appointment cancelled successfully."
+    end
+end
 
   private
 

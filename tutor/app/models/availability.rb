@@ -1,6 +1,10 @@
 class Availability < ApplicationRecord
   belongs_to :tutor_profile
-  has_one :appointment, dependent: :destroy
+  has_many :appointments, dependent: :destroy
+
+has_one :confirmed_appointment,
+        -> { where(status: "confirmed") },
+        class_name: "Appointment"
 
   validates :start_time, presence: true
   validates :end_time, presence: true

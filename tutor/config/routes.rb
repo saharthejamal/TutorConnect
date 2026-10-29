@@ -2,7 +2,9 @@ Rails.application.routes.draw do
   resources :tutors, only: [:index, :show]
   resource :session
   resources :passwords, param: :token
-  resources :appointments, only: [:index, :create]
+  resources :appointments, only: [:index, :create] do
+  patch :cancel, on: :member
+end
 
   get "dashboard", to: "dashboards#show", as: :dashboard
 

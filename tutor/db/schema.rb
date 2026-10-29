@@ -10,14 +10,14 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_29_164816) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_29_171053) do
   create_table "appointments", force: :cascade do |t|
     t.integer "user_id", null: false
     t.integer "availability_id", null: false
     t.string "status", default: "confirmed", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["availability_id"], name: "index_appointments_on_availability_id", unique: true
+    t.index ["availability_id"], name: "index_appointments_on_confirmed_availability", unique: true, where: "status = 'confirmed'"
     t.index ["user_id"], name: "index_appointments_on_user_id"
   end
 

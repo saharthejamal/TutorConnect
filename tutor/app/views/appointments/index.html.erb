@@ -13,6 +13,9 @@
         <th>Start Time</th>
         <th>End Time</th>
         <th>Status</th>
+        <% if Current.user.student? %>
+  <th>Action</th>
+<% end %>
       </tr>
     </thead>
 
@@ -38,6 +41,18 @@
           </td>
 
           <td><%= appointment.status.capitalize %></td>
+          <% if Current.user.student? %>
+  <td>
+    <% if appointment.confirmed? && appointment.availability.start_time > Time.current %>
+      <%= button_to "Cancel Appointment",
+                    cancel_appointment_path(appointment),
+                    method: :patch,
+                    data: { turbo_confirm: "Are you sure you want to cancel this appointment?" } %>
+    <% else %>
+      —
+    <% end %>
+  </td>
+<% end %>
         </tr>
       <% end %>
     </tbody>

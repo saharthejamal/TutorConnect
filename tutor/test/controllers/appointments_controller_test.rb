@@ -190,4 +190,149 @@ class AppointmentsControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to new_session_url
   end
+    # UC-06 Test 1: Student can cancel their own future appointment
+  test "student can cancel their own future appointment" do
+    appointment = Appointment.create!(
+      user: @student,
+      availability: @availability,
+      status: "confirmed"
+    )
+
+    sign_in_as(@student)
+
+    assert_no_difference("Appointment.count") do
+      patch cancel_appointment_url(appointment)
+    end
+
+    assert_redirected_to appointments_url
+    assert_equal "cancelled", appointment.reload.status
+  end
+
+  # UC-06 Test 2: Student cannot cancel another student's appointment
+  test "student cannot cancel another student's appointment" do
+    appointment = Appointment.create!(
+      user: @second_student,
+      availability: @availability,
+      status: "confirmed"
+    )
+
+    sign_in_as(@student)
+
+    patch cancel_appointment_url(appointment)
+
+    assert_response :not_found
+    assert_equal "confirmed", appointment.reload.status
+  end
+
+  # UC-06 Test 3: Tutor cannot cancel appointments
+  test "tutor cannot cancel appointments" do
+    appointment = Appointment.create!(
+      user: @student,
+      availability: @availability,
+      status: "confirmed"
+    )
+
+    sign_in_as(@tutor_user)
+
+    patch cancel_appointment_url(appointment)
+
+    assert_redirected_to dashboard_url
+    assert_equal "confirmed", appointment.reload.status
+  end
+
+  # UC-06 Test 4: Administrator cannot cancel appointments
+  test "administrator cannot cancel appointments" do
+    admin = User.create!(
+      email_address: "canceladmin@example.com",
+      password: "password123",
+      role: :administrator
+    )
+
+    appointment = Appointment.create!(
+      user: @student,
+      availability: @availability,
+      status: "confirmed"
+    )
+
+    sign_in_as(admin)
+
+    patch cancel_appointment_url(appointment)
+
+    assert_redirected_to dashboard_url
+    assert_equal "confirmed", appointment.reload.status
+  end
+
+  # UC-06 Test 5: Student cannot cancel past appointments
+  test "student cannot cancel past appointments" do
+    past_availability = Availability.create!(
+      tutor_profile: @profile,
+      start_time: 2.days.ago,
+      end_time: 2.days.ago + 1.hour
+    )
+
+    appointment = Appointment.create!(
+      user: @student,
+      availability: past_availability,
+      status: "confirmed"
+    )
+
+    sign_in_as(@student)
+
+    patch cancel_appointment_url(appointment)
+
+    assert_redirected_to appointments_url
+    assert_equal "confirmed", appointment.reload.status
+  end
+
+  # UC-06 Test 6: Cancelled time slot can be booked again
+  test "cancelled time slot can be booked again while preserving history" do
+    original_appointment = Appointment.create!(
+      user: @student,
+      availability: @availability,
+      status: "confirmed"
+    )
+
+    # First student cancels the appointment
+    sign_in_as(@student)
+
+    patch cancel_appointment_url(original_appointment)
+
+    assert_equal "cancelled", original_appointment.reload.status
+
+    # Second student books the same time slot
+    sign_in_as(@second_student)
+
+    assert_difference("Appointment.count", 1) do
+      post appointments_url,
+           params: { availability_id: @availability.id }
+    end
+
+    assert_redirected_to tutor_url(@profile)
+
+    # Original appointment remains cancelled
+    assert_equal "cancelled", original_appointment.reload.status
+
+    # New appointment is confirmed
+    new_appointment = @availability.appointments.order(:id).last
+
+    assert_equal "confirmed", new_appointment.status
+    assert_equal @second_student, new_appointment.user
+
+    # Both appointment records are preserved
+    assert_equal 2, @availability.appointments.count
+  end
+
+  # UC-06 Test 7: Unauthenticated users cannot cancel appointments
+  test "unauthenticated users cannot cancel appointments" do
+    appointment = Appointment.create!(
+      user: @student,
+      availability: @availability,
+      status: "confirmed"
+    )
+
+    patch cancel_appointment_url(appointment)
+
+    assert_redirected_to new_session_url
+    assert_equal "confirmed", appointment.reload.status
+  end
 end
