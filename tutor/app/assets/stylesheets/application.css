@@ -1,10 +1,224 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+body {
+  margin: 0;
+  padding: 0;
+  background: #F7F8F7;
+  color: #333;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.container,
+main {
+  max-width: 1000px;
+  margin: 35px auto;
+  padding: 28px 35px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
+
+h1, h2, h3 {
+  color: #004D38;
+  font-weight: 600;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 26px;
+}
+
+h2 {
+  font-size: 21px;
+}
+
+h3 {
+  font-size: 17px;
+}
+
+p {
+  margin-bottom: 16px;
+}
+
+a {
+  color: #006A4D;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input[type="submit"],
+.button {
+  background: #006A4D;
+  color: white;
+  border: 1px solid #006A4D;
+  border-radius: 4px;
+  padding: 9px 15px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover,
+input[type="submit"]:hover {
+  background: #004D38;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"],
+input[type="datetime-local"],
+select,
+textarea {
+  padding: 9px 11px;
+  border: 1px solid #cbd2da;
+  border-radius: 4px;
+  font-size: 14px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #C7E2D4;
+  border-color: #006A4D;
+}
+
+label {
+  display: inline-block;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+}
+
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+th {
+  background: #f3f5f7;
+  color: #344054;
+  font-weight: 600;
+}
+
+tr:hover {
+  background: #fafbfc;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 24px 0;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 700px) {
+  .container,
+  main {
+    margin: 15px;
+    padding: 20px;
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  th,
+  td {
+    padding: 8px;
+  }
+}
+
+/* Login page */
+
+.login-container {
+  width: 100%;
+  max-width: 380px;
+  margin: 100px auto;
+  padding: 35px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.login-container h1 {
+  margin: 0 0 5px;
+  font-size: 25px;
+  text-align: center;
+}
+
+.login-subtitle {
+  text-align: center;
+  color: #667085;
+  margin-bottom: 30px;
+}
+
+.login-container .form-group {
+  margin-bottom: 18px;
+}
+
+.login-container label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.login-container input[type="email"],
+.login-container input[type="password"] {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.login-container input[type="submit"] {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.login-footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.login-error {
+  color: #b42318;
+  margin-bottom: 15px;
+}
+
+.login-notice {
+  color: #067647;
+  margin-bottom: 15px;
+}
+
+
+.login-container {
+  border-top: 4px solid #006A4D;
+}
+
+.login-container h1 {
+  color: #004D38;
+}
+
+button:focus-visible,
+input[type="submit"]:focus-visible,
+a:focus-visible {
+  outline: 2px solid #006A4D;
+  outline-offset: 3px;
+}
