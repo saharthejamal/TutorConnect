@@ -78,7 +78,7 @@ class TutorsControllerTest < ActionDispatch::IntegrationTest
     Availability.create!(
       tutor_profile: @profile,
       start_time: start_time,
-      end_time: start_time + 1.hour
+      end_time: start_time + 30.minutes
     )
 
     get tutor_url(@profile)
@@ -91,12 +91,21 @@ class TutorsControllerTest < ActionDispatch::IntegrationTest
   test "past tutor availability is not displayed" do
     sign_in_as(@student)
 
-    start_time = 1.day.ago.change(hour: 14, min: 0)
+    # Create a valid future 30-minute slot
+    start_time = 1.day.from_now.change(hour: 14, min: 0, sec: 0)
 
-    Availability.create!(
+    availability = Availability.create!(
       tutor_profile: @profile,
       start_time: start_time,
-      end_time: start_time + 1.hour
+      end_time: start_time + 30.minutes
+    )
+
+    # Simulate the slot becoming historical
+    past_time = 1.day.ago.change(hour: 14, min: 0, sec: 0)
+
+    availability.update_columns(
+      start_time: past_time,
+      end_time: past_time + 30.minutes
     )
 
     get tutor_url(@profile)

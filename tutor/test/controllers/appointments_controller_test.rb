@@ -26,11 +26,14 @@ class AppointmentsControllerTest < ActionDispatch::IntegrationTest
       bio: "Experienced tutor"
     )
 
+    start_time = 2.days.from_now.change(hour: 14, min: 0, sec: 0)
+
     @availability = Availability.create!(
       tutor_profile: @profile,
-      start_time: 2.days.from_now,
-      end_time: 2.days.from_now + 1.hour
+      start_time: start_time,
+      end_time: start_time + 30.minutes
     )
+
   end
 
   test "student can book an available time slot" do
@@ -78,22 +81,34 @@ class AppointmentsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to dashboard_url
   end
 
-  test "students cannot book past time slots" do
+    test "students cannot book past time slots" do
+    # Create a valid future 30-minute slot
+    start_time = 3.days.from_now.change(hour: 14, min: 0, sec: 0)
+
     past_availability = Availability.create!(
       tutor_profile: @profile,
-      start_time: 2.days.ago,
-      end_time: 2.days.ago + 1.hour
+      start_time: start_time,
+      end_time: start_time + 30.minutes
+    )
+
+    # Simulate the slot becoming historical
+    past_start = 2.days.ago.change(hour: 14, min: 0, sec: 0)
+
+    past_availability.update_columns(
+      start_time: past_start,
+      end_time: past_start + 30.minutes
     )
 
     sign_in_as(@student)
 
     assert_no_difference("Appointment.count") do
       post appointments_url,
-           params: { availability_id: past_availability.id }
+          params: { availability_id: past_availability.id }
     end
 
     assert_redirected_to tutor_url(@profile)
   end
+  
     test "administrators cannot book appointments" do
     admin = User.create!(
       email_address: "bookingadmin@example.com",
@@ -262,18 +277,28 @@ class AppointmentsControllerTest < ActionDispatch::IntegrationTest
     assert_equal "confirmed", appointment.reload.status
   end
 
-  # UC-06 Test 5: Student cannot cancel past appointments
   test "student cannot cancel past appointments" do
+    # Create a valid future 30-minute slot
+    start_time = 3.days.from_now.change(hour: 14, min: 0, sec: 0)
+
     past_availability = Availability.create!(
       tutor_profile: @profile,
-      start_time: 2.days.ago,
-      end_time: 2.days.ago + 1.hour
+      start_time: start_time,
+      end_time: start_time + 30.minutes
     )
 
     appointment = Appointment.create!(
       user: @student,
       availability: past_availability,
       status: "confirmed"
+    )
+
+    # Simulate the appointment date passing
+    past_start = 2.days.ago.change(hour: 14, min: 0, sec: 0)
+
+    past_availability.update_columns(
+      start_time: past_start,
+      end_time: past_start + 30.minutes
     )
 
     sign_in_as(@student)

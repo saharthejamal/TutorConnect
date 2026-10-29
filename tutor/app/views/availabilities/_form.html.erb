@@ -1,0 +1,32 @@
+<%= form_with model: @availability do |form| %>
+
+  <% if @availability.errors.any? %>
+    <div>
+      <h2>
+        <%= pluralize(@availability.errors.count, "error") %>
+        prevented this availability from being saved:
+      </h2>
+
+      <ul>
+        <% @availability.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :start_time, "Start Time" %>
+    <%= form.datetime_local_field :start_time, required: true, step: 1800 %>
+  </div>
+
+  <div>
+    <%= form.label :end_time, "End Time" %>
+    <%= form.datetime_local_field :end_time, required: true, step: 1800 %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+
+<% end %>

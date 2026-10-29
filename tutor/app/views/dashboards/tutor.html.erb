@@ -6,13 +6,19 @@
 
   <hr>
 
-  <h3>Tutor Features</h3>
-  <ul>
-    <li>View Student Requests</li>
-    <li>Manage Tutoring Sessions</li>
-    <p><%= link_to "View Appointments", appointments_path %></p>
-    <li>Update Availability</li>
-  </ul>
+<h3>Tutor Features</h3>
+
+<ul>
+  <li>View Student Requests</li>
+
+  <li>
+    <%= link_to "Manage Tutoring Sessions", appointments_path %>
+  </li>
+
+  <li>
+    <%= link_to "Manage Availability", availabilities_path %>
+  </li>
+</ul>
 
   <%= button_to "Log Out", session_path, method: :delete %>
 </div>

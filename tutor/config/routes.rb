@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   resources :tutors, only: [:index, :show]
+  resources :availabilities, only: [:index, :new, :create, :edit, :update, :destroy]
   resource :session
   resources :passwords, param: :token
   resources :appointments, only: [:index, :create] do
