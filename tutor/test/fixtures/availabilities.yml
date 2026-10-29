@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  tutor_profile: one
+  start_time: 2026-10-29 12:40:53
+  end_time: 2026-10-29 12:40:53
+
+two:
+  tutor_profile: two
+  start_time: 2026-10-29 12:40:53
+  end_time: 2026-10-29 12:40:53

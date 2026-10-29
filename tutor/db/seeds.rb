@@ -50,3 +50,25 @@ profile.update!(
 end
 
 puts "Tutor profiles and subjects created successfully!"
+
+# Create sample tutor availability for the next 7 days
+profile = TutorProfile.find_by!(name: "Alex Johnson")
+
+# Remove previously seeded availability to avoid duplicates
+profile.availabilities.delete_all
+
+# Create three upcoming time slots
+[1, 2, 3].each do |days_from_now|
+  date = Date.current + days_from_now
+
+  start_time = Time.zone.local(
+    date.year, date.month, date.day, 14, 0
+  )
+
+  profile.availabilities.create!(
+    start_time: start_time,
+    end_time: start_time + 1.hour
+  )
+end
+
+puts "Tutor availability created successfully!"

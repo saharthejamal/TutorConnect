@@ -3,4 +3,5 @@ class TutorProfile < ApplicationRecord
 
   has_many :tutor_subjects, dependent: :destroy
   has_many :subjects, through: :tutor_subjects
+  has_many :availabilities, dependent: :destroy
 end

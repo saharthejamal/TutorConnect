@@ -70,4 +70,47 @@ class TutorsControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to new_session_url
   end
+    test "student can view upcoming tutor availability" do
+    sign_in_as(@student)
+
+    start_time = 1.day.from_now.change(hour: 14, min: 0)
+
+    Availability.create!(
+      tutor_profile: @profile,
+      start_time: start_time,
+      end_time: start_time + 1.hour
+    )
+
+    get tutor_url(@profile)
+
+    assert_response :success
+    assert_select "h2", text: "Available Tutoring Times"
+    assert_select "li", text: /02:00 PM/
+  end
+
+  test "past tutor availability is not displayed" do
+    sign_in_as(@student)
+
+    start_time = 1.day.ago.change(hour: 14, min: 0)
+
+    Availability.create!(
+      tutor_profile: @profile,
+      start_time: start_time,
+      end_time: start_time + 1.hour
+    )
+
+    get tutor_url(@profile)
+
+    assert_response :success
+    assert_select "p", text: "No upcoming availability for this tutor."
+  end
+
+  test "student sees message when tutor has no availability" do
+    sign_in_as(@student)
+
+    get tutor_url(@profile)
+
+    assert_response :success
+    assert_select "p", text: "No upcoming availability for this tutor."
+  end
 end

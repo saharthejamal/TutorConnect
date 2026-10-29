@@ -10,7 +10,11 @@ class TutorsController < ApplicationController
     end
   end
 
-  def show
-    @tutor = TutorProfile.includes(:subjects).find(params[:id])
-  end
+def show
+  @tutor = TutorProfile.includes(:subjects).find(params[:id])
+
+  @availabilities = @tutor.availabilities
+                          .where("start_time >= ?", Time.current)
+                          .order(:start_time)
+end
 end
