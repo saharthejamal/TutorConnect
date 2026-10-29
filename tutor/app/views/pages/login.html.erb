@@ -1,0 +1,53 @@
+
+<div class="container min-vh-100 d-flex align-items-center justify-content-center">
+  <div class="card shadow-sm border-0 p-4" style="max-width: 440px; width: 100%;">
+    <div class="text-center mb-4">
+      <h1 class="fw-bold text-primary">TutorConnect</h1>
+      <p style="color:green;">Cleveland State University</p>
+      <%= image_tag "CSU.jpg", alt: "CSU image", width: 100, height: 100 %>
+    </div>
+
+    <form action="/login" method="get">
+      <div class="mb-3">
+        <label class="form-label" for="email">CSU Email</label>
+        <input class="form-control" type="text" id="email"
+               placeholder="Enter your email">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-control" type="password" id="password"
+               placeholder="Enter your password">
+      </div>
+
+      <div class="button-style">
+        <button class="btn btn-primary w-100" type="button"
+              onclick="alert('It will show an alert if login information is not correct. not implemented yet!')">
+            Student Log in
+        </button>
+      </div>
+       <div class="button-style"> 
+        <button class="btn btn-primary w-100" type="button"
+                onclick="alert('It will show an alert if login information is not correct. not implemented yet!')">
+            Tutor Log in
+        </button>
+      </div>
+       <div class="button-style">
+        <button class="btn btn-primary w-100" type="button"
+                onclick="alert('It will show an alert if login information is not correct. not implemented yet!')">
+            Admin Log in
+        </button>
+      </div>
+    </form>
+
+
+    <hr>
+
+    <p class="small text-secondary mb-2">Preview dashboards for the demo:</p>
+    <div class="d-grid gap-2">
+      <a class="btn btn-outline-primary" href="/student">Preview Student</a>
+      <a class="btn btn-outline-primary" href="/tutor">Preview Tutor</a>
+      <a class="btn btn-outline-primary" href="/admin">Preview Admin</a>
+    </div>
+  </div>
+</div>

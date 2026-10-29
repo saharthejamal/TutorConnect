@@ -1,0 +1,103 @@
+
+<nav class="navbar navbar-expand-lg bg-white border-bottom">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-primary" href="/student">TutorConnect</a>
+    <div class="d-flex gap-3 align-items-center">
+      <a class="text-decoration-none" href="/student">Student</a>
+      <a class="text-decoration-none" href="/tutor">Tutor</a>
+      <a class="text-decoration-none" href="/admin">Admin</a>
+      <a class="btn btn-outline-secondary btn-sm" href="/login">Log out</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+  <h1 class="h3 mb-1">Student Dashboard</h1>
+  <p class="text-secondary">Find a tutor and manage your appointments.</p>
+
+  <section class="card border-0 shadow-sm p-3 mb-4">
+    <h2 class="h5">Find a tutor</h2>
+
+    <form class="row g-2" action="/student" method="get">
+      <div class="col-md-8">
+        <label class="form-label" for="subject">Subject</label>
+        <select class="form-select" id="subject">
+          <option>All subjects</option>
+          <option>Mathematics</option>
+          <option>Computer Science</option>
+          <option>Physics</option>
+        </select>
+      </div>
+      <div class="col-md-4 d-flex align-items-end">
+        <button class="btn btn-primary w-100" type="button"
+                onclick="alert('Tutor search will be connected to the database later.')">
+          Search tutors
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="mb-4">
+    <h2 class="h5 mb-3">Available tutors</h2>
+
+    <div class="row g-3">
+      <% @tutors.each do |tutor| %>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <h3 class="h6"><%= tutor[:name] %></h3>
+              <p class="text-secondary mb-2"><%= tutor[:subject] %></p>
+              <p class="small mb-3">
+                Next available: <%= tutor[:next_slot] %>
+              </p>
+              <button class="btn btn-primary btn-sm"
+                      type="button"
+                      onclick="alert('Appointment booking will be implemented later.')">
+                Book appointment
+              </button>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h5 mb-3">My appointments</h2>
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover bg-white align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Tutor</th>
+            <th>Subject</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @appointments.each do |appointment| %>
+            <tr>
+              <td><%= appointment[:tutor] %></td>
+              <td><%= appointment[:subject] %></td>
+              <td><%= appointment[:time] %></td>
+              <td><span class="badge text-bg-primary"><%= appointment[:status] %></span></td>
+              <td>
+                <% if appointment[:status] == "Booked" %>
+                  <button class="btn btn-outline-danger btn-sm"
+                          type="button"
+                          onclick="alert('Cancellation will be implemented later.')">
+                    Cancel
+                  </button>
+                <% else %>
+                  <span class="text-secondary small">No action</span>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>

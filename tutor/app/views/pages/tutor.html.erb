@@ -1,0 +1,85 @@
+
+<nav class="navbar bg-white border-bottom">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-primary" href="/tutor">TutorConnect</a>
+    <div class="d-flex gap-3 align-items-center">
+      <a href="/student" class="text-decoration-none">Student</a>
+      <a href="/tutor" class="text-decoration-none">Tutor</a>
+      <a href="/admin" class="text-decoration-none">Admin</a>
+      <a href="/login" class="btn btn-outline-secondary btn-sm">Log out</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+  <h1 class="h3 mb-1">Tutor Dashboard</h1>
+  <p class="text-secondary">Manage your availability and appointments.</p>
+
+  <section class="card border-0 shadow-sm p-3 mb-4">
+    <h2 class="h5">My availability</h2>
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Day</th>
+            <th>Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @availability.each do |slot| %>
+            <tr>
+              <td><%= slot[:day] %></td>
+              <td><%= slot[:time] %></td>
+              <td><span class="badge text-bg-success"><%= slot[:status] %></span></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <button class="btn btn-primary"
+              type="button"
+              onclick="alert('Adding and editing availability will be implemented later.')">
+        Manage availability
+      </button>
+    </div>
+  </section>
+
+  <section class="card border-0 shadow-sm p-3">
+    <h2 class="h5">My appointments</h2>
+
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Student</th>
+            <th>Subject</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @appointments.each do |appointment| %>
+            <tr>
+              <td><%= appointment[:student] %></td>
+              <td><%= appointment[:subject] %></td>
+              <td><%= appointment[:time] %></td>
+              <td><span class="badge text-bg-primary"><%= appointment[:status] %></span></td>
+              <td>
+                <button class="btn btn-outline-primary btn-sm"
+                        type="button"
+                        onclick="alert('Appointment status updates will be implemented later.')">
+                  Update status
+                </button>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>

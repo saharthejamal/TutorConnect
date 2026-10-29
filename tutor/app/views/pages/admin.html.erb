@@ -1,0 +1,76 @@
+
+<nav class="navbar bg-white border-bottom">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-primary" href="/admin">TutorConnect</a>
+    <div class="d-flex gap-3 align-items-center">
+      <a href="/student" class="text-decoration-none">Student</a>
+      <a href="/tutor" class="text-decoration-none">Tutor</a>
+      <a href="/admin" class="text-decoration-none">Admin</a>
+      <a href="/login" class="btn btn-outline-secondary btn-sm">Log out</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+  <h1 class="h3 mb-1">Administrator Dashboard</h1>
+  <p class="text-secondary">Manage TutorConnect users and information.</p>
+
+  <section class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm p-3">
+        <p class="text-secondary mb-1">Sample users</p>
+        <h2 class="h3"><%= @users.length %></h2>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm p-3">
+        <p class="text-secondary mb-1">Management</p>
+        <h2 class="h5">Tutor profiles</h2>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm p-3">
+        <p class="text-secondary mb-1">Management</p>
+        <h2 class="h5">Subjects and appointments</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="card border-0 shadow-sm p-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h5 mb-0">User accounts</h2>
+      <button class="btn btn-primary btn-sm"
+              type="button"
+              onclick="alert('Creating accounts will be implemented later.')">
+        Create account
+      </button>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @users.each do |user| %>
+            <tr>
+              <td><%= user[:name] %></td>
+              <td><%= user[:role] %></td>
+              <td>
+                <button class="btn btn-outline-secondary btn-sm"
+                        type="button"
+                        onclick="alert('Account management will be implemented later.')">
+                  Manage
+                </button>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
