@@ -1,0 +1,19 @@
+<h1><%= @tutor.name %></h1>
+
+<h2>Tutor Profile</h2>
+
+<p>
+  <strong>About:</strong>
+  <%= @tutor.bio %>
+</p>
+
+<p>
+  <strong>Subjects:</strong>
+  <%= @tutor.subjects.map(&:name).join(", ") %>
+</p>
+
+<hr>
+
+<%= link_to "Back to Tutor Search", tutors_path %>
+
+<%= button_to "Log Out", session_path, method: :delete %>

@@ -1,0 +1,73 @@
+require "test_helper"
+
+class TutorsControllerTest < ActionDispatch::IntegrationTest
+  setup do
+    @student = User.create!(
+      email_address: "searchstudent@example.com",
+      password: "password123",
+      role: :student
+    )
+
+    @tutor_user = User.create!(
+      email_address: "searchtutor@example.com",
+      password: "password123",
+      role: :tutor
+    )
+
+    @profile = TutorProfile.create!(
+      user: @tutor_user,
+      name: "Test Tutor",
+      bio: "Experienced mathematics tutor"
+    )
+
+    @math = Subject.create!(name: "Mathematics")
+    @english = Subject.create!(name: "English")
+
+    TutorSubject.create!(
+      tutor_profile: @profile,
+      subject: @math
+    )
+  end
+
+  test "student can view tutor search page" do
+    sign_in_as(@student)
+
+    get tutors_url
+
+    assert_response :success
+    assert_select "h3", text: "Test Tutor"
+  end
+
+  test "student can search tutors by subject" do
+    sign_in_as(@student)
+
+    get tutors_url(subject_id: @math.id)
+
+    assert_response :success
+    assert_select "h3", text: "Test Tutor"
+  end
+
+  test "search displays message when no tutors match" do
+    sign_in_as(@student)
+
+    get tutors_url(subject_id: @english.id)
+
+    assert_response :success
+    assert_select "p", text: "No tutors found for this subject."
+  end
+
+  test "student can view tutor profile" do
+    sign_in_as(@student)
+
+    get tutor_url(@profile)
+
+    assert_response :success
+    assert_select "h1", text: "Test Tutor"
+  end
+
+  test "unauthenticated users cannot search tutors" do
+    get tutors_url
+
+    assert_redirected_to new_session_url
+  end
+end

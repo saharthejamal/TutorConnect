@@ -1,0 +1,46 @@
+<h1>Find a Tutor</h1>
+
+<p>Search for tutors by subject.</p>
+
+<%= form_with url: tutors_path, method: :get do %>
+  <%= label_tag :subject_id, "Select a Subject" %>
+
+  <%= select_tag :subject_id,
+      options_from_collection_for_select(
+        @subjects, :id, :name, params[:subject_id]
+      ),
+      include_blank: "All Subjects" %>
+
+  <%= submit_tag "Search" %>
+<% end %>
+
+<hr>
+
+<h2>Available Tutors</h2>
+
+<% if @tutors.any? %>
+  <% @tutors.each do |tutor| %>
+    <div>
+      <h3><%= tutor.name %></h3>
+
+      <p><%= tutor.bio %></p>
+
+      <p>
+        <strong>Subjects:</strong>
+        <%= tutor.subjects.map(&:name).join(", ") %>
+      </p>
+
+      <%= link_to "View Profile", tutor_path(tutor) %>
+    </div>
+
+    <hr>
+  <% end %>
+<% else %>
+  <p>No tutors found for this subject.</p>
+<% end %>
+
+<hr>
+
+<%= link_to "Back to Student Dashboard", student_dashboard_path %>
+
+<%= button_to "Log Out", session_path, method: :delete %>

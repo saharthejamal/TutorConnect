@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  resources :tutors, only: [:index, :show]
   resource :session
   resources :passwords, param: :token
 
