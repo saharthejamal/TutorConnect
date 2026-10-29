@@ -1,0 +1,17 @@
+<div class="container">
+  <h1>Welcome to TutorConnect!</h1>
+  <h2>Tutor Dashboard</h2>
+
+  <p>Logged in as: <%= Current.user.email_address %></p>
+
+  <hr>
+
+  <h3>Tutor Features</h3>
+  <ul>
+    <li>View Student Requests</li>
+    <li>Manage Tutoring Sessions</li>
+    <li>Update Availability</li>
+  </ul>
+
+  <%= button_to "Log Out", session_path, method: :delete %>
+</div>
