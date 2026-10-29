@@ -10,7 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_29_164053) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_29_164816) do
+  create_table "appointments", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "availability_id", null: false
+    t.string "status", default: "confirmed", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["availability_id"], name: "index_appointments_on_availability_id", unique: true
+    t.index ["user_id"], name: "index_appointments_on_user_id"
+  end
+
   create_table "availabilities", force: :cascade do |t|
     t.integer "tutor_profile_id", null: false
     t.datetime "start_time"
@@ -62,6 +72,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_164053) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  add_foreign_key "appointments", "availabilities"
+  add_foreign_key "appointments", "users"
   add_foreign_key "availabilities", "tutor_profiles"
   add_foreign_key "sessions", "users"
   add_foreign_key "tutor_profiles", "users"

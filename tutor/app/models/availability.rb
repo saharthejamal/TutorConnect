@@ -1,5 +1,6 @@
 class Availability < ApplicationRecord
   belongs_to :tutor_profile
+  has_one :appointment, dependent: :destroy
 
   validates :start_time, presence: true
   validates :end_time, presence: true

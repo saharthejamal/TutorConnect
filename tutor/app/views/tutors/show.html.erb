@@ -18,15 +18,24 @@
 
 <% if @availabilities.any? %>
   <ul>
-    <% @availabilities.each do |availability| %>
-      <li>
-        <%= availability.start_time.strftime("%B %d, %Y") %>
+<% @availabilities.each do |availability| %>
+  <li>
+    <%= availability.start_time.strftime("%B %d, %Y") %>
 
-        <%= availability.start_time.strftime("%I:%M %p") %>
-        -
-        <%= availability.end_time.strftime("%I:%M %p") %>
-      </li>
+    <%= availability.start_time.strftime("%I:%M %p") %>
+    -
+    <%= availability.end_time.strftime("%I:%M %p") %>
+
+    <% if availability.appointment.present? %>
+      <strong>Booked</strong>
+    <% elsif Current.user&.student? %>
+      <%= button_to "Book Appointment",
+                    appointments_path,
+                    method: :post,
+                    params: { availability_id: availability.id } %>
     <% end %>
+  </li>
+<% end %>
   </ul>
 <% else %>
   <p>No upcoming availability for this tutor.</p>
