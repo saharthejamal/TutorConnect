@@ -1,11 +1,20 @@
 Rails.application.routes.draw do
   resources :tutors, only: [:index, :show]
-  resources :availabilities, only: [:index, :new, :create, :edit, :update, :destroy]
+
+  resources :availabilities,
+            only: [:index, :new, :create, :edit, :update, :destroy]
+
   resource :session
   resources :passwords, param: :token
+
   resources :appointments, only: [:index, :create] do
-  patch :cancel, on: :member
-end
+    patch :cancel, on: :member
+  end
+
+  # Administrator management
+  namespace :admin do
+    resources :users, only: [:index, :edit, :update]
+  end
 
   get "dashboard", to: "dashboards#show", as: :dashboard
 

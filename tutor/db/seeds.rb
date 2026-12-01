@@ -1,3 +1,13 @@
+# TutorConnect local demonstration data
+
+unless Rails.env.development?
+  abort "Demo seeds may only be run in development."
+end
+
+# ==========================================
+# 1. Create demonstration users
+# ==========================================
+
 users = [
   {
     email_address: "student@tutorconnect.com",
@@ -5,7 +15,22 @@ users = [
     role: :student
   },
   {
+    email_address: "student2@tutorconnect.com",
+    password: "Student123!",
+    role: :student
+  },
+  {
     email_address: "tutor@tutorconnect.com",
+    password: "Tutor123!",
+    role: :tutor
+  },
+  {
+    email_address: "tutor2@tutorconnect.com",
+    password: "Tutor123!",
+    role: :tutor
+  },
+  {
+    email_address: "tutor3@tutorconnect.com",
     password: "Tutor123!",
     role: :tutor
   },
@@ -17,58 +42,137 @@ users = [
 ]
 
 users.each do |attributes|
-  user = User.find_or_initialize_by(email_address: attributes[:email_address])
+  user = User.find_or_initialize_by(
+    email_address: attributes[:email_address]
+  )
+
   user.assign_attributes(attributes)
   user.save!
 end
 
-puts "TutorConnect test users created successfully!"
+puts "Demo users created successfully!"
 
-# Create tutoring subjects
-math = Subject.find_or_create_by!(name: "Mathematics")
-science = Subject.find_or_create_by!(name: "Science")
-computer_science = Subject.find_or_create_by!(name: "Computer Science")
-english = Subject.find_or_create_by!(name: "English")
+# ==========================================
+# 2. Create subjects
+# ==========================================
 
-# Find the existing tutor account
-tutor = User.find_by!(email_address: "tutor@tutorconnect.com")
-
-# Create or update the tutor profile
-profile = TutorProfile.find_or_initialize_by(user: tutor)
-
-profile.update!(
-  name: "Alex Johnson",
-  bio: "Experienced tutor specializing in Mathematics and Computer Science."
+math = Subject.find_or_create_by!(
+  name: "Mathematics"
 )
 
-# Assign subjects to the tutor
-[math, computer_science].each do |subject|
-  TutorSubject.find_or_create_by!(
-    tutor_profile: profile,
-    subject: subject
+science = Subject.find_or_create_by!(
+  name: "Science"
+)
+
+computer_science = Subject.find_or_create_by!(
+  name: "Computer Science"
+)
+
+english = Subject.find_or_create_by!(
+  name: "English"
+)
+
+puts "Subjects created successfully!"
+
+# ==========================================
+# 3. Create tutor profiles
+# ==========================================
+
+tutor_data = [
+  {
+    email: "tutor@tutorconnect.com",
+    name: "Alex Johnson",
+    bio: "Experienced tutor specializing in Mathematics and Computer Science.",
+    subjects: [math, computer_science]
+  },
+  {
+    email: "tutor2@tutorconnect.com",
+    name: "Jordan Smith",
+    bio: "Tutor specializing in Mathematics and Science.",
+    subjects: [math, science]
+  },
+  {
+    email: "tutor3@tutorconnect.com",
+    name: "Taylor Williams",
+    bio: "Tutor specializing in English and academic writing.",
+    subjects: [english]
+  }
+]
+
+profiles = tutor_data.map do |data|
+  user = User.find_by!(
+    email_address: data[:email]
   )
+
+  profile = TutorProfile.find_or_initialize_by(
+    user: user
+  )
+
+  profile.update!(
+    name: data[:name],
+    bio: data[:bio]
+  )
+
+  data[:subjects].each do |subject|
+    TutorSubject.find_or_create_by!(
+      tutor_profile: profile,
+      subject: subject
+    )
+  end
+
+  profile
 end
 
-puts "Tutor profiles and subjects created successfully!"
+puts "Tutor profiles created successfully!"
 
-# Create sample tutor availability for the next 7 days
-profile = TutorProfile.find_by!(name: "Alex Johnson")
+# ==========================================
+# 4. Create future availability
+# ==========================================
 
-# Remove previously seeded availability to avoid duplicates
-profile.availabilities.delete_all
+profiles.each do |profile|
+  [1, 2, 3].each do |days_from_now|
+    date = Date.current + days_from_now
 
-# Create three upcoming time slots
-[1, 2, 3].each do |days_from_now|
-  date = Date.current + days_from_now
+    [14, 15].each do |hour|
+      start_time = Time.zone.local(
+        date.year,
+        date.month,
+        date.day,
+        hour,
+        0
+      )
 
-  start_time = Time.zone.local(
-    date.year, date.month, date.day, 14, 0
-  )
+      end_time = start_time + 30.minutes
 
-  profile.availabilities.create!(
-    start_time: start_time,
-    end_time: start_time + 1.hour
-  )
+      overlapping = profile.availabilities.where(
+        "start_time < ? AND end_time > ?",
+        end_time,
+        start_time
+      ).exists?
+
+      next if overlapping
+
+      profile.availabilities.create!(
+        start_time: start_time,
+        end_time: end_time
+      )
+    end
+  end
 end
 
 puts "Tutor availability created successfully!"
+
+# ==========================================
+# 5. Display summary
+# ==========================================
+
+puts ""
+puts "===================================="
+puts "TutorConnect demo data is ready"
+puts "===================================="
+puts "Users: #{User.count}"
+puts "Tutors: #{TutorProfile.count}"
+puts "Subjects: #{Subject.count}"
+puts "Availability slots: #{Availability.count}"
+puts "Appointments: #{Appointment.count}"
+puts "===================================="
