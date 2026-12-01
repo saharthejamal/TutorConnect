@@ -8,10 +8,11 @@ class AvailabilitiesControllerTest < ActionDispatch::IntegrationTest
       role: :tutor
     )
 
-    @profile = TutorProfile.create!(
-      user: @tutor,
-      bio: "Mathematics tutor"
-    )
+@profile = TutorProfile.create!(
+  user: @tutor,
+  name: "Test Tutor",
+  bio: "Mathematics tutor"
+)
 
     @student = User.create!(
       email_address: "availabilitystudent@example.com",
@@ -271,10 +272,11 @@ test "tutor cannot edit another tutor's availability" do
     role: :tutor
   )
 
-  other_profile = TutorProfile.create!(
-    user: other_tutor,
-    bio: "Science tutor"
-  )
+other_profile = TutorProfile.create!(
+  user: other_tutor,
+  bio: "Science tutor",
+  name: "Other Test Tutor"
+)
 
   availability = Availability.create!(
     tutor_profile: other_profile,
@@ -302,16 +304,17 @@ test "tutor cannot delete another tutor's availability" do
     role: :tutor
   )
 
-  other_profile = TutorProfile.create!(
-    user: other_tutor,
-    bio: "Science tutor"
-  )
+other_profile = TutorProfile.create!(
+  user: other_tutor,
+  bio: "Science tutor",
+  name: "Other Test Tutor"
+)
 
-  availability = Availability.create!(
-    tutor_profile: other_profile,
-    start_time: @start_time,
-    end_time: @start_time + 30.minutes
-  )
+availability = Availability.create!(
+  tutor_profile: other_profile,
+  start_time: @start_time,
+  end_time: @start_time + 30.minutes
+)
 
   sign_in_as(@tutor)
 

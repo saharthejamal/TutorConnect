@@ -12,9 +12,10 @@ Rails.application.routes.draw do
   end
 
   # Administrator management
-  namespace :admin do
-    resources :users, only: [:index, :edit, :update]
-  end
+namespace :admin do
+  resources :users, only: [:index, :edit, :update]
+  resources :tutors, only: [:index, :edit, :update]
+end
 
   get "dashboard", to: "dashboards#show", as: :dashboard
 

@@ -1,0 +1,42 @@
+<%= render "navBar/admin_navbar" %>
+
+<div class="container">
+  <h1>Manage Tutors</h1>
+
+  <%= link_to "Back to Administrator Dashboard",
+              administrator_dashboard_path %>
+
+  <% if notice.present? %>
+    <p><%= notice %></p>
+  <% end %>
+
+  <% if @tutors.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email Address</th>
+          <th>Subjects</th>
+          <th>Biography</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% @tutors.each do |tutor| %>
+          <tr>
+            <td><%= tutor.name %></td>
+            <td><%= tutor.user.email_address %></td>
+            <td><%= tutor.subjects.map(&:name).join(", ") %></td>
+            <td><%= truncate(tutor.bio.to_s, length: 100) %></td>
+            <td>
+              <%= link_to "Edit", edit_admin_tutor_path(tutor) %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>No tutor profiles found.</p>
+  <% end %>
+</div>

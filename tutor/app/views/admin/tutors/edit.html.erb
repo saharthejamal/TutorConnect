@@ -1,0 +1,60 @@
+<%= render "navBar/admin_navbar" %>
+
+<div class="container">
+  <h1>Edit Tutor</h1>
+
+  <% if @tutor.errors.any? %>
+    <div>
+      <h2>Please correct the following errors:</h2>
+
+      <ul>
+        <% @tutor.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <p>
+    <strong>Email Address:</strong>
+    <%= @tutor.user.email_address %>
+  </p>
+
+  <%= form_with model: @tutor,
+                url: admin_tutor_path(@tutor),
+                method: :patch do |form| %>
+
+    <div>
+      <%= form.label :name %>
+      <%= form.text_field :name, required: true %>
+    </div>
+
+    <div>
+      <%= form.label :bio, "Biography" %>
+      <%= form.text_area :bio, rows: 5 %>
+    </div>
+
+    <div>
+      <h3>Assigned Subjects</h3>
+
+      <%= form.collection_check_boxes :subject_ids,
+                                     @subjects,
+                                     :id,
+                                     :name do |subject| %>
+        <div>
+          <%= subject.check_box %>
+          <%= subject.label %>
+        </div>
+      <% end %>
+    </div>
+
+    <br>
+
+    <%= form.submit "Save Changes" %>
+
+  <% end %>
+
+  <br>
+
+  <%= link_to "Cancel", admin_tutors_path %>
+</div>
