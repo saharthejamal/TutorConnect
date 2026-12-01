@@ -1,46 +1,75 @@
-<h1><%= @tutor.name %></h1>
+<%= render "navBar/student_navbar" %>
 
-<h2>Tutor Profile</h2>
+<div class="container">
+  <div class="center">
+    <%= image_tag "profile.png",
+                  alt: "profile picture",
+                  style: "width:100px; height:100px;" %>
 
-<p>
-  <strong>About:</strong>
-  <%= @tutor.bio %>
-</p>
+    <h1><%= @tutor.name %></h1>
 
-<p>
-  <strong>Subjects:</strong>
-  <%= @tutor.subjects.map(&:name).join(", ") %>
-</p>
+    <p>
+      <strong>About:</strong>
+      <%= @tutor.bio %>
+    </p>
 
-<hr>
+    <p>
+      <strong>Subjects:</strong>
+      <%= @tutor.subjects.map(&:name).join(", ") %>
+    </p>
+  </div>
 
-<h2>Available Tutoring Times</h2>
+  <br>
 
-<% if @availabilities.any? %>
-  <ul>
-<% @availabilities.each do |availability| %>
-  <li>
-    <%= availability.start_time.strftime("%B %d, %Y") %>
+  <h2>Available Tutoring Times</h2>
 
-    <%= availability.start_time.strftime("%I:%M %p") %>
-    -
-    <%= availability.end_time.strftime("%I:%M %p") %>
+  <% if @availabilities.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Start Time</th>
+          <th>End Time</th>
+          <th>Action</th>
+        </tr>
+      </thead>
 
-    <% if availability.confirmed_appointment.present? %>
-      <strong>Booked</strong>
-    <% elsif Current.user&.student? %>
-      <%= button_to "Book Appointment",
-                    appointments_path,
-                    method: :post,
-                    params: { availability_id: availability.id } %>
-    <% end %>
-  </li>
-<% end %>
-  </ul>
-<% else %>
-  <p>No upcoming availability for this tutor.</p>
-<% end %>
+      <tbody>
+        <% @availabilities.each do |availability| %>
+          <tr>
+            <td>
+              <%= availability.start_time.strftime("%B %d, %Y") %>
+            </td>
 
-<%= link_to "Back to Tutor Search", tutors_path %>
+            <td>
+              <%= availability.start_time.strftime("%I:%M %p") %>
+            </td>
 
-<%= button_to "Log Out", session_path, method: :delete %>
+            <td>
+              <%= availability.end_time.strftime("%I:%M %p") %>
+            </td>
+
+            <td>
+              <% if availability.confirmed_appointment.present? %>
+                <strong>Booked</strong>
+              <% elsif Current.user&.student? %>
+                <%= button_to "Book Appointment",
+                              appointments_path,
+                              method: :post,
+                              params: {
+                                availability_id: availability.id
+                              } %>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>No upcoming availability for this tutor.</p>
+  <% end %>
+
+  <br>
+
+  <%= link_to "Back to Tutor Search", tutors_path %>
+</div>

@@ -85,7 +85,8 @@ class TutorsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "h2", text: "Available Tutoring Times"
-    assert_select "li", text: /02:00 PM/
+    assert_select "td", text: "02:00 PM"
+    assert_select "td", text: "02:30 PM"
   end
 
   test "past tutor availability is not displayed" do

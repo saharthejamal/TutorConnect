@@ -11,7 +11,7 @@ body {
 .container,
 main {
   max-width: 1000px;
-  margin: 35px auto;
+  margin: 20px auto;
   padding: 28px 35px;
   background: white;
   border: 1px solid #e5e7eb;
@@ -103,14 +103,17 @@ table {
 th,
 td {
   padding: 12px;
-  border-bottom: 1px solid #e5e7eb;
-  text-align: left;
+  border: 1px solid #e5e7eb;
+  text-align: center;
 }
 
 th {
-  background: #f3f5f7;
-  color: #344054;
+  background: #067647;
+  color: white;
   font-weight: 600;
+}
+tr:nth-child(even){
+  background-color: #f2f2f2;
 }
 
 tr:hover {
@@ -222,3 +225,135 @@ a:focus-visible {
   outline: 2px solid #006A4D;
   outline-offset: 3px;
 }
+/* Main navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #006A4D;
+  padding: 15px 30px;
+  color: white;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  list-style: none;
+  margin: 0;
+}
+
+.navbar-links a {
+  text-decoration: none;
+  font-size: 16px;
+  color: white;
+  padding: 10px;
+}
+.navbar-links a:hover {
+  text-decoration: underline;
+  background-color: #027b5b;
+}
+.logout-right {
+  margin-left: auto;
+}
+.tutorInfo {
+  display: flex;
+  justify-content: space-evenly;
+  background-color: white;
+}
+.tutor-card {
+  background-color: #f9f9f9;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 20px;
+  margin: 10px;
+  width: 350px;
+  text-align: center;
+
+}
+.tutor-card h3 {
+  font-size: 28px;
+}
+.center {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.form {
+  margin: 20px;
+}
+.form-btn {
+  margin: 30px 100px;
+}
+.availability-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content:space-evenly;
+}
+
+.availability-actions form {
+  margin: 0;
+}
+
+
+/* Description */
+.home-description {
+    color: #333;
+    font-size: 16px;
+    line-height: 1.6;
+}
+.home-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Feature cards */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background-color: #f8faf9;
+    border: 1px solid #dce5e1;
+    border-radius: 8px;
+    padding: 22px;
+    transition: all 0.2s ease;
+}
+
+.feature-card:hover {
+    background-color: #f0f7f4;
+    border-color: #08785b;
+    transform: translateY(-3px);
+}
+
+/* Feature icons */
+.feature-icon {
+    width: 45px;
+    height: 45px;
+    background-color: #e0f0e9;
+    color: #08785b;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    color: #006b50;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: #555;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
+}
+

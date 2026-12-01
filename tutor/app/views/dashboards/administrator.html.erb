@@ -1,18 +1,52 @@
-<div class="container">
-  <h1>Welcome to TutorConnect!</h1>
-  <h2>Administrator Dashboard</h2>
+<%= render "navBar/admin_navbar" %>
 
-  <p>Logged in as: <%= Current.user.email_address %></p>
+<div class="container">
+  <div class="home-header">
+    <h1>Welcome to TutorConnect!</h1>
+    <h2>Administrator Dashboard</h2>
+  </div>
+
+  <p class="home-description">
+    Hello, <%= Current.user.email_address %>!
+  </p>
+
+  <p class="home-description">
+    Manage the TutorConnect platform, oversee users, and keep tutoring activities organized.
+  </p>
 
   <hr>
 
-  <h3>Administrator Features</h3>
-  <ul>
-<li><%= link_to "Manage Users", admin_users_path %></li>
-    <li>Manage Tutors</li>
-    <li>View System Activity</li>
-    <p><%= link_to "View Appointments", appointments_path %></p>
-  </ul>
+  <div class="feature-grid">
 
-  <%= button_to "Log Out", session_path, method: :delete %>
+    <div class="feature-card">
+      <div class="feature-icon">♧</div>
+      <h3><%= link_to "Manage Users", admin_users_path %></h3>
+      <p>View and manage student and tutor accounts.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">♙</div>
+      <h3>Manage Tutors</h3>
+      <p>View and manage tutor profiles.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">▤</div>
+      <h3>Manage Subjects</h3>
+      <p>Add, update, and manage tutoring subjects.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">▦</div>
+      <h3><%= link_to "View Appointments", appointments_path %></h3>
+      <p>Oversee appointments between students and tutors.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">⚙</div>
+      <h3>Manage Your Account</h3>
+      <p>View and manage your administrator account.</p>
+    </div>
+
+  </div>
 </div>

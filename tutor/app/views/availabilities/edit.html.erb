@@ -1,10 +1,13 @@
+<nav class="navbar">
+  <%= button_to "Log Out", session_path, method: :delete, form_class: "logout-right" %>
+</nav>
+
+<div class="container">
 <h1>Edit Availability</h1>
 
 <%= render "form" %>
 
-<p>
+<br>
   <%= link_to "Back to Availability", availabilities_path %>
-</p>
-<p>
-  <%= button_to "Log Out", session_path, method: :delete %>
-</p>
+
+</div>

@@ -15,17 +15,16 @@
     </div>
   <% end %>
 
-  <div>
+  <div class ="form">
     <%= form.label :start_time, "Start Time" %>
     <%= form.datetime_local_field :start_time, required: true, step: 1800 %>
   </div>
 
-  <div>
+  <div class="form">
     <%= form.label :end_time, "End Time" %>
     <%= form.datetime_local_field :end_time, required: true, step: 1800 %>
-  </div>
-
-  <div>
+  </div> 
+  <div class="form-btn">
     <%= form.submit %>
   </div>
 

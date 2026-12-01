@@ -1,0 +1,16 @@
+<nav class="navbar">
+<ul class="navbar-links">
+  <li><%= link_to "Home", tutor_dashboard_path %>
+  <li>View Student Requests</li>
+
+  <li>
+    <%= link_to "Manage Tutoring Sessions", appointments_path %>
+  </li>
+
+  <li>
+    <%= link_to "Manage Availability", availabilities_path %>
+  </li>
+</ul>
+
+  <%= button_to "Log Out", session_path, method: :delete, form_class: "logout-right" %>
+</nav>
