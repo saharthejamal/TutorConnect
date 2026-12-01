@@ -1,24 +1,47 @@
+<%= render "navBar/tutor_navbar" %>
 <div class="container">
-  <h1>Welcome to TutorConnect!</h1>
-  <h2>Tutor Dashboard</h2>
-
-  <p>Logged in as: <%= Current.user.email_address %></p>
-
-  <hr>
-
-<h3>Tutor Features</h3>
-
-<ul>
-  <li>View Student Requests</li>
-
-  <li>
-    <%= link_to "Manage Tutoring Sessions", appointments_path %>
-  </li>
-
-  <li>
-    <%= link_to "Manage Availability", availabilities_path %>
-  </li>
-</ul>
-
-  <%= button_to "Log Out", session_path, method: :delete %>
+<div class="home-header">
+    <h1>Welcome to TutorConnect!</h1>
+    <h2>Tutor Dashboard</h2>
 </div>
+
+    <p class="home-description">
+      Hello, <%= Current.user.email_address %>!
+    </p>
+
+    <p class="home-description">
+      Manage your tutoring activities, organize your schedule, and connect with students.
+    </p>
+
+    <hr>
+
+    <h2>What can you do with TutorConnect?</h2>
+
+  <div class="feature-grid">
+
+    <div class="feature-card">
+      <div class="feature-icon">▦</div>
+      <h3>Manage Appointments</h3>
+      <p>Review and manage student appointment requests.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">◷</div>
+      <h3>Manage Availability</h3>
+      <p>Set and update your available tutoring times.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">▤</div>
+      <h3>Tutoring Sessions</h3>
+      <p>Keep track of your tutoring sessions.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">♙</div>
+      <h3>Manage Your Account</h3>
+      <p>View and manage your account information.</p>
+    </div>
+
+  </div>
+

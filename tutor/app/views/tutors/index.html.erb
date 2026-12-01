@@ -1,7 +1,7 @@
+<%= render "navBar/student_navbar" %>
+<div class="container">
 <h1>Find a Tutor</h1>
-
-<p>Search for tutors by subject.</p>
-
+<p>Search for a tutor by selecting a subject from the dropdown below.</p>
 <%= form_with url: tutors_path, method: :get do %>
   <%= label_tag :subject_id, "Select a Subject" %>
 
@@ -14,17 +14,16 @@
   <%= submit_tag "Search" %>
 <% end %>
 
-<hr>
+<br><br>
 
 <h2>Available Tutors</h2>
-
 <% if @tutors.any? %>
+<div class="tutorInfor">
   <% @tutors.each do |tutor| %>
-    <div>
+      <div class="tutor-card">
       <h3><%= tutor.name %></h3>
-
+     <%= image_tag "profile.png", alt: "profile picture",style:"width:100px; height: 100px;" %>
       <p><%= tutor.bio %></p>
-
       <p>
         <strong>Subjects:</strong>
         <%= tutor.subjects.map(&:name).join(", ") %>
@@ -32,15 +31,11 @@
 
       <%= link_to "View Profile", tutor_path(tutor) %>
     </div>
-
-    <hr>
   <% end %>
+  </div>
 <% else %>
   <p>No tutors found for this subject.</p>
 <% end %>
 
-<hr>
+</div>
 
-<%= link_to "Back to Student Dashboard", student_dashboard_path %>
-
-<%= button_to "Log Out", session_path, method: :delete %>

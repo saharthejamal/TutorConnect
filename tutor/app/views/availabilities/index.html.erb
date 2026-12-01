@@ -1,3 +1,5 @@
+<%= render "navBar/tutor_navbar" %>
+<div class="container">
 <h1>Manage Availability</h1>
 
 <p>
@@ -39,7 +41,8 @@
                 Cannot delete slot with appointment history
 
             <% else %>
-                <%= link_to "Edit", edit_availability_path(availability) %>
+            <div class ="availability-actions">
+            <%= link_to "Edit", edit_availability_path(availability) %>
 
                 <%= button_to "Delete",
                             availability_path(availability),
@@ -47,6 +50,7 @@
                             data: {
                                 turbo_confirm: "Are you sure you want to delete this time slot?"
                             } %>
+            </div>
             <% end %>
             </td>
         </tr>
@@ -57,10 +61,5 @@
   <p>You have not added any availability yet.</p>
 <% end %>
 
-<p>
-  <%= link_to "Back to Dashboard", dashboard_path %>
-</p>
 
-<p>
-  <%= button_to "Log Out", session_path, method: :delete %>
-</p>
+</div>

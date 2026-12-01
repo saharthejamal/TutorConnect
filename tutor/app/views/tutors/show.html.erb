@@ -1,7 +1,8 @@
+<%= render "navBar/student_navbar" %>
+<div class="container">
+<div class="center">
+<%= image_tag "profile.png", alt: "profile picture",style:"width:100px; height: 100px;" %>
 <h1><%= @tutor.name %></h1>
-
-<h2>Tutor Profile</h2>
-
 <p>
   <strong>About:</strong>
   <%= @tutor.bio %>
@@ -11,21 +12,34 @@
   <strong>Subjects:</strong>
   <%= @tutor.subjects.map(&:name).join(", ") %>
 </p>
-
-<hr>
-
+</div>
+<br>
 <h2>Available Tutoring Times</h2>
 
 <% if @availabilities.any? %>
-  <ul>
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Start Time</th>
+        <th>End Time</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+  <tbody>
 <% @availabilities.each do |availability| %>
-  <li>
+  <tr>
+    <td>
     <%= availability.start_time.strftime("%B %d, %Y") %>
-
+    </td>
+    <td>
     <%= availability.start_time.strftime("%I:%M %p") %>
-    -
+    </td>
+    <td>
     <%= availability.end_time.strftime("%I:%M %p") %>
-
+    </td>
+    <td>
     <% if availability.confirmed_appointment.present? %>
       <strong>Booked</strong>
     <% elsif Current.user&.student? %>
@@ -34,13 +48,16 @@
                     method: :post,
                     params: { availability_id: availability.id } %>
     <% end %>
-  </li>
+  </td>
 <% end %>
-  </ul>
+  </tr>
+</tb>
+</table>
 <% else %>
   <p>No upcoming availability for this tutor.</p>
 <% end %>
 
+<br>
 <%= link_to "Back to Tutor Search", tutors_path %>
 
-<%= button_to "Log Out", session_path, method: :delete %>
+</div>

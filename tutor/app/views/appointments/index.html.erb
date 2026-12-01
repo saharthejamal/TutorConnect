@@ -1,4 +1,12 @@
-<h1>My Appointments</h1>
+<% if Current.user.student? %>
+<%= render "navBar/student_navbar" %>
+<% elsif Current.user.tutor? %>
+<%= render "navBar/tutor_navbar" %>
+<% else %>
+<%= render "navBar/admin_navbar" %>
+<% end %>
+<div class="container">
+<h1>All Appointments</h1>
 
 <% if @appointments.any? %>
   <table>
@@ -60,13 +68,5 @@
 <% else %>
   <p>No appointments found.</p>
 <% end %>
-
-<hr>
-
-<div>
-  <%= link_to "Back to Dashboard", dashboard_path %>
-
-  <br><br>
-
-  <%= button_to "Logout", session_path, method: :delete %>
 </div>
+
