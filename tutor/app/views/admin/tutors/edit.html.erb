@@ -24,7 +24,7 @@
                 url: admin_tutor_path(@tutor),
                 method: :patch do |form| %>
 
-    <div>
+    <div class="form">
       <%= form.label :name %>
       <%= form.text_field :name, required: true %>
     </div>
@@ -34,27 +34,25 @@
       <%= form.text_area :bio, rows: 5 %>
     </div>
 
-    <div>
+    <div class="form">
       <h3>Assigned Subjects</h3>
 
       <%= form.collection_check_boxes :subject_ids,
                                      @subjects,
                                      :id,
                                      :name do |subject| %>
-        <div>
+        <div class="form">
           <%= subject.check_box %>
           <%= subject.label %>
         </div>
       <% end %>
     </div>
 
-    <br>
-
     <%= form.submit "Save Changes" %>
-
+ 
   <% end %>
 
-  <br>
-
+<br>
   <%= link_to "Cancel", admin_tutors_path %>
+
 </div>

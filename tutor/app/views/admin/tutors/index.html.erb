@@ -3,9 +3,6 @@
 <div class="container">
   <h1>Manage Tutors</h1>
 
-  <%= link_to "Back to Administrator Dashboard",
-              administrator_dashboard_path %>
-
   <% if notice.present? %>
     <p><%= notice %></p>
   <% end %>
@@ -39,4 +36,5 @@
   <% else %>
     <p>No tutor profiles found.</p>
   <% end %>
+
 </div>

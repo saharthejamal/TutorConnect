@@ -1,7 +1,6 @@
+<%= render "navBar/admin_navbar" %>
+<div class="container">
 <h1>Manage Users</h1>
-
-<%= link_to "Back to Administrator Dashboard",
-            administrator_dashboard_path %>
 
 <% if notice.present? %>
   <p><%= notice %></p>
@@ -32,3 +31,4 @@
     <% end %>
   </tbody>
 </table>
+</div>

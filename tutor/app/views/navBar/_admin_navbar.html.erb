@@ -1,9 +1,8 @@
 <nav class="navbar">
   <ul class="navbar-links">
     <li><%= link_to "Home", administrator_dashboard_path %></li>
-    <li>Manage Users</li>
-    <li>Manage Tutors</li>
-    <li>View System Activity</li>
+    <li><%= link_to "Manage Users", admin_users_path %></li>
+    <li><%= link_to "Manage Tutors", admin_tutors_path %></li>
     <li><%= link_to "View Appointments", appointments_path %></li>
   </ul>
 

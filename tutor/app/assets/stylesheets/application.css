@@ -256,19 +256,23 @@ a:focus-visible {
 .logout-right {
   margin-left: auto;
 }
-.tutorInfo {
-  display: flex;
+.tutorInfor {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
   justify-content: space-evenly;
   background-color: white;
 }
+ 
 .tutor-card {
   background-color: #f9f9f9;
   border: 1px solid #e5e7eb;
   border-radius: 6px;
   padding: 20px;
   margin: 10px;
-  width: 350px;
+  width: auto;
   text-align: center;
+  box-sizing: border-box;
 
 }
 .tutor-card h3 {
